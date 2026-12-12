@@ -1,0 +1,106 @@
+---
+import '../styles/global.css';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#edf2fc" />
+    <meta name="description" content="Prototipo SALUR para la gestión de equipos, mantenimientos e informes técnicos." />
+    <title>SALUR · Gestión de Servicio Técnico</title>
+  </head>
+  <body>
+    <div class="demo-strip">
+      <span class="demo-strip__label"><span class="live-dot"></span> PROTOTIPO INTERACTIVO</span>
+      <span class="demo-strip__copy">Datos ficticios · Los cambios solo se guardan en este navegador</span>
+      <button class="demo-strip__reset" type="button" data-action="reset-demo">Restablecer demo</button>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+        <a class="brand" href="#inicio" aria-label="SALUR, inicio" data-view="dashboard">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 35 12v16L20 36.5 5 28V12L20 3.5Z" stroke="currentColor" stroke-width="2.4"/><path d="M12 21h5l3-7 4 13 3-6h2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand__text"><strong>SALUR</strong><small>SERVICIO TÉCNICO</small></span>
+        </a>
+
+        <div class="sidebar__section-label">GESTIÓN</div>
+        <nav class="main-nav" aria-label="Módulos">
+          <button class="nav-link is-active" type="button" data-view="dashboard">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg><span>Resumen</span><span class="nav-count">08</span>
+          </button>
+          <button class="nav-link" type="button" data-view="equipment">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 4.5v9L12 21l-9-4.5v-9L12 3Z"/><path d="m3.5 7.8 8.5 4.5 8.5-4.5M12 12.5V21"/></svg><span>Equipos</span>
+          </button>
+          <button class="nav-link" type="button" data-view="maintenance">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>Mantenimientos</span><span class="nav-count nav-count--amber">3</span>
+          </button>
+          <button class="nav-link" type="button" data-view="reports">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg><span>Informes técnicos</span><span class="nav-count nav-count--teal">2</span>
+          </button>
+          <button class="nav-link" type="button" data-view="acts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 12h8M8 16h5"/></svg><span>Actas y certificados</span>
+          </button>
+          <button class="nav-link" type="button" data-view="warehouse">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/><path d="m7.5 5 9 4"/></svg><span>Revisión en almacén</span>
+          </button>
+          <button class="nav-link" type="button" data-view="quotes">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h4M8 16h3M16 12v5M14 14h4"/></svg><span>Cotizaciones</span>
+          </button>
+          <button class="nav-link" type="button" data-view="calendar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg><span>Calendario semanal</span>
+          </button>
+        </nav>
+
+        <div class="sidebar__bottom">
+          <div class="support-card">
+            <span class="support-card__icon">✳</span>
+            <div><strong>Control técnico</strong><small>Historial en un solo lugar</small></div>
+          </div>
+          <div class="profile-card">
+            <span class="avatar">UD</span>
+            <span class="profile-card__copy"><strong>Usuario demo</strong><small>Jefatura de servicio</small></span>
+            <button class="icon-button icon-button--small" type="button" aria-label="Opciones de usuario" data-action="user-menu">···</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <button class="icon-button menu-toggle" type="button" aria-label="Abrir navegación" aria-expanded="false" data-action="toggle-menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="breadcrumbs"><span>SALUR</span><i>/</i><strong id="topbar-section">Resumen</strong></div>
+          <form class="global-search" id="global-search-form" role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="global-search" type="search" aria-label="Buscar equipo, cliente o serie" placeholder="Buscar equipo, cliente o serie…" />
+            <kbd>↵</kbd>
+          </form>
+          <button class="icon-button notification-button" type="button" aria-label="Ver notificaciones" data-action="notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="notification-dot"></span>
+          </button>
+          <div class="topbar__profile"><span class="avatar avatar--small">UD</span><span><strong>Usuario demo</strong><small>Jefe de servicio</small></span></div>
+        </header>
+
+        <main class="page-content" id="page-content" tabindex="-1" aria-live="polite"></main>
+        <footer class="app-footer"><span>© SALUR · Prototipo de gestión técnica</span><span>Versión demostrativa <b>0.1</b></span></footer>
+      </div>
+    </div>
+
+    <dialog class="record-dialog" id="record-dialog" aria-labelledby="dialog-title">
+      <div class="dialog__inner">
+        <button class="icon-button dialog__close" type="button" aria-label="Cerrar ventana" data-action="close-dialog">×</button>
+        <div id="dialog-content"></div>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <section id="print-area" aria-label="Documento para imprimir"></section>
+
+    <script>
+      import { initApp } from '../scripts/app';
+      initApp();
+    </script>
+  </body>
+</html>
